@@ -7,9 +7,15 @@
     <title>Gerenciador de Tarefas</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/tarefa.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/graficos.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/app.js" defer></script>
     <link rel="stylesheet" href="tema.css">
     <link rel="stylesheet" href="responsivo.css">
+    <link rel="stylesheet" href="estado.css">
 </head>
 
 <body style="visibility:hidden">
@@ -52,10 +58,14 @@
                 </div>
 
                 <div class="acoes-topo" style="display:flex;gap:8px;align-items:center;">
+                    <button type="button" id="botao-exportar-json" class="btn-tema">⬇ JSON</button>
+                    <button type="button" id="botao-exportar-xml" class="btn-tema">⬇ XML</button>
                     <button type="button" id="botao-tema" class="btn-tema">🌙 Modo escuro</button>
                     <button type="button" id="botao-sair" class="btn-tema">Sair</button>
                 </div>
             </header>
+
+            <div id="aviso" class="aviso" role="alert" hidden></div>
 
 
             <section class="welcome" id="inicio">

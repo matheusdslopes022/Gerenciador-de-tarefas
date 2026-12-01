@@ -79,6 +79,28 @@ O MongoDB é um banco **orientado a documentos**: cada registro é um documento 
 - Não há JOIN: para listar as tarefas de alguém, consultamos `tarefas` filtrando por `usuarioId`.
 - Por ser flexível, campos novos podem ser adicionados sem migração.
 
-## Front-end III
+## Front-end III: onde está cada requisito
 
-_(a preencher: classe `Tarefa`, objetos literais, mensagens de carregamento/erro e a organização dos arquivos JS)_
+Arquivos em `src/main/resources/static/`:
+
+| Arquivo | Papel |
+|---|---|
+| `index.html` | Página principal (HTML semântico e responsivo) |
+| `js/config.js` | **Objetos literais** `config` (rotas, categorias, cores, textos) e `estado` (tarefas, carregando, erro, gráficos) |
+| `js/tarefa.js` | **Classe `Tarefa`** (construtor, `situacao()`, `situacaoTexto()`, `dataFormatada()`, `contem()`, métodos estáticos `dataDeHoje()` e `deLista()`) |
+| `js/api.js` | Objeto `api`: todas as chamadas `fetch` com `async/await` e `try/catch` nos chamadores |
+| `js/graficos.js` | Gráficos com Chart.js |
+| `js/ui.js` | Desenho da tela: lista, cards, dashboard, filtros, formulário, mensagens |
+| `js/app.js` | Liga eventos e orquestra API + interface |
+| `estado.css` | Estilos de carregamento, erro e avisos |
+
+| Requisito | Onde |
+|---|---|
+| Classe/função construtora | `class Tarefa` em `js/tarefa.js`; a API devolve objetos `Tarefa` (`api.listar`) |
+| Objetos literais | `config` e `estado` em `js/config.js`; `api` em `js/api.js`; `elementos` em `js/ui.js` |
+| Mensagem de carregamento | `mostrarCarregando()` em `js/ui.js` ("Carregando tarefas…") |
+| Mensagem de erro visível | `mostrarErroDeCarregamento()` (com botão "Tentar novamente"), `mostrarAviso()` (aviso no canto da tela) e `mostrarErroCampo()` (erro ao lado do campo do formulário) |
+| Ausência de resultados | `mostrarTarefas()` em `js/ui.js` |
+| Consumo da API | `js/api.js` |
+| Exportação | Botões "JSON" e "XML" no topo; `api.exportar()` e `exportarTarefas()` |
+| Tema escuro, filtros, busca, gráficos | `js/ui.js` e `js/graficos.js` |
