@@ -1,0 +1,32 @@
+# Sobe o app + um MongoDB local, sem instalar nada além do Docker.
+#   docker compose up --build
+# Depois acesse http://localhost:8080/login.html
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"          # permite rodar o app fora do Docker também
+    volumes:
+      - mongo-data:/data/db    # os dados sobrevivem a reinícios
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/gerenciador_tarefas
+      # Opcional: defina AUTH_SECRET num arquivo .env para manter os logins após reiniciar.
+      AUTH_SECRET: ${AUTH_SECRET:-}
+
+volumes:
+  mongo-data:
