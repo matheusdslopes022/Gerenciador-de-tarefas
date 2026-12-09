@@ -1,11 +1,13 @@
 TaskFlow — Gerenciador de Tarefas
 
+Origem do projeto: esta aplicação foi desenvolvida na residência de Front-end do Instituto Hardware e, depois, aproveitada e adaptada para a realização dos dois trabalhos finais acima (Back-end II e Front-end III). Por isso um único projeto atende aos requisitos das duas disciplinas.
+
 Trabalho final das disciplinas Desenvolvimento Back-end II (TSI-4AN) e Desenvolvimento Front-end III, com a Prof.ª Maria Eduarda Carvalho.
 
 Integrante: Matheus Dos Santos Lopes
 Disciplinas atendidas: Back-end II (Java + Spring Boot) e Front-end III (JavaScript, DOM, eventos e fetch)
 
-Origem do projeto: esta aplicação foi desenvolvida na residência de Front-end do Instituto Hardware e, depois, aproveitada e adaptada para a realização dos dois trabalhos finais acima (Back-end II e Front-end III). Por isso um único projeto atende aos requisitos das duas disciplinas.
+
 
 1. Objetivo
 
