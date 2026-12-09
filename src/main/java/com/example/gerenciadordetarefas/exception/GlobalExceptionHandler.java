@@ -60,14 +60,24 @@ public class GlobalExceptionHandler {
         return resposta(HttpStatus.BAD_REQUEST, "Corpo da requisição inválido ou ausente.", null);
     }
 
+<<<<<<< HEAD
     /** Problema ao falar com o MongoDB. 503*/
     @ExceptionHandler({DataAccessException.class, com.mongodb.MongoException.class})
     public ResponseEntity<Map<String, Object>> banco(Exception e) {
+=======
+    /** Problema ao falar com o MongoDB. */
+    @ExceptionHandler(DataAccessException.class)
+    public ResponseEntity<Map<String, Object>> banco(DataAccessException e) {
+>>>>>>> 06a192436e223427c39a9c56971d0f3cad0967b1
         log.error("Erro de acesso ao banco de dados", e);
         return resposta(HttpStatus.SERVICE_UNAVAILABLE,
                 "Não foi possível acessar o banco de dados. Tente novamente.", null);
     }
+<<<<<<< HEAD
  
+=======
+
+>>>>>>> 06a192436e223427c39a9c56971d0f3cad0967b1
     private static ResponseEntity<Map<String, Object>> resposta(HttpStatus status, String mensagem,
                                                                 Map<String, String> campos) {
         Map<String, Object> corpo = new LinkedHashMap<>();
